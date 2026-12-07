@@ -4,7 +4,7 @@
 Module
     conf.py
 Copyright
-    Copyright (C) 2020 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+    Copyright (C) 2020 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
     gen_autoconf is free software: you can redistribute it and/or modify it
     under the terms of the GNU General Public License as published by the
     Free Software Foundation, either version 3 of the License, or
@@ -28,10 +28,10 @@ from typing import Any, List, Dict, Tuple
 sys.path.insert(0, os.path.abspath('../../'))
 
 project: str = 'gen_autoconf'
-project_copyright: str = '2026, Vladimir Roncevic <elektron.ronca@gmail.com>'
+project_copyright: str = '2027, Vladimir Roncevic <elektron.ronca@gmail.com>'
 author: str = 'Vladimir Roncevic <elektron.ronca@gmail.com>'
-version: str = '2.8.1'
-release: str = 'https://github.com/vroncevic/gen_autoconf/releases'
+version: str = '2.8.2'
+release: str = '2.8.2'
 extensions: List[str] = ['sphinx.ext.autodoc', 'sphinx.ext.viewcode']
 templates_path: List[str] = ['_templates']
 source_suffix: str = '.rst'

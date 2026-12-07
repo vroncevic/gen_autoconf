@@ -15,7 +15,7 @@ other information that should be provided before the tool is installed.
    :target: https://github.com/vroncevic/gen_autoconf/actions/workflows/gen_autoconf_python_checker.yml
 
 .. |gen_autoconf python package| image:: https://github.com/vroncevic/gen_autoconf/actions/workflows/gen_autoconf_package_checker.yml/badge.svg
-   :target: https://github.com/vroncevic/gen_autoconf/actions/workflows/gen_autoconf_package.yml
+   :target: https://github.com/vroncevic/gen_autoconf/actions/workflows/gen_autoconf_package_checker.yml
 
 .. |gen_autoconf interface checker| image:: https://github.com/vroncevic/gen_autoconf/actions/workflows/gen_autoconf_interface_checker.yml/badge.svg
    :target: https://github.com/vroncevic/gen_autoconf/actions/workflows/gen_autoconf_interface_checker.yml
@@ -62,10 +62,8 @@ To install **gen_autoconf** type the following
     cd gen_autoconf-x.y.z/
     # python3
     wget https://bootstrap.pypa.io/get-pip.py
-    python3 get-pip.py 
-    python3 -m pip install --upgrade setuptools
-    python3 -m pip install --upgrade pip
-    python3 -m pip install --upgrade build
+    python3 get-pip.py
+    python3 -m pip install --upgrade pip setuptools packaging build
     pip3 install -r requirements.txt
     python3 -m build --no-isolation --wheel
     pip3 install ./dist/gen_autoconf-*-py3-none-any.whl
@@ -155,7 +153,7 @@ Tool structure
 ✨ Features
 ------------
 
-* Automatically scaffolds ARM 32-bit assembly projects with build/make files.
+* Automatically scaffolds ANSI C projects with Autoconf/Automake build setups.
 * Provides a modular and extensible architecture based on OOP and SOLID principles.
 * Includes command line interface (CLI) support via a command/executor structure.
 * Robust validation of project bundles, dependencies, and options.
@@ -185,7 +183,7 @@ Prepare main entry point by downloading `main.py` or create your own.
 
     wget -O main.py https://raw.githubusercontent.com/vroncevic/gen_autoconf/main/main.py
 
-Running tool for creating new ARM Pico M project
+Running tool for creating new Autoconf project
 
 .. code-block:: bash
 
@@ -207,7 +205,7 @@ More documentation and info at
 📄 Copyright and licence
 --------------------------
 
-Copyright (C) 2025 - 2026 by `vroncevic.github.io/gen_autoconf <https://vroncevic.github.io/gen_autoconf>`_
+Copyright (C) 2025 - 2027 by `vroncevic.github.io/gen_autoconf <https://vroncevic.github.io/gen_autoconf>`_
 
 **gen_autoconf** is free software; you can redistribute it and/or modify
 it under the same terms as Python itself, either Python version 3.x or,
