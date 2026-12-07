@@ -5,12 +5,10 @@ on:
     branches: [ master, main ]
     paths:
       - 'gen_autoconf/**/*.py'
-      - 'setup.py'
   pull_request:
     branches: [ master, main ]
     paths:
       - 'gen_autoconf/**/*.py'
-      - 'setup.py'
 
 permissions:
   contents: read

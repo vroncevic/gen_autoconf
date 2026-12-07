@@ -1,4 +1,4 @@
-# Copyright 2020 - 2026 Vladimir Roncevic <elektron.ronca@gmail.com>
+# Copyright 2020 - 2027 Vladimir Roncevic <elektron.ronca@gmail.com>
 #
 # Licensed under the Apache License, Version 2.0 (the "License");
 # you may not use this file except in compliance with the License.
@@ -41,29 +41,27 @@ RUN DEBIAN_FRONTEND=noninteractive \
 
 RUN wget https://bootstrap.pypa.io/get-pip.py
 RUN python3 get-pip.py
-RUN python3 -m pip install --upgrade setuptools
-RUN python3 -m pip install --upgrade pip
-RUN python3 -m pip install --upgrade build
+RUN python3 -m pip install --upgrade pip setuptools packaging build
 RUN rm -f get-pip.py
-RUN mkdir /gen_autoconf/
-RUN mkdir /tests/
-COPY gen_autoconf /gen_autoconf/
-COPY setup.py /
-COPY pyproject.toml /
-COPY MANIFEST.in /
-COPY README.md /
-COPY LICENSE /
 COPY requirements.txt /
-COPY tests /tests/
 RUN pip3 install -r requirements.txt
 RUN rm -f requirements.txt
+RUN mkdir /gen_autoconf/
+COPY gen_autoconf /gen_autoconf/
+COPY README.md /
+COPY LICENSE /
+COPY MANIFEST.in /
+COPY pyproject.toml /
+RUN mkdir /tests/
+COPY tests /tests/
 RUN python3 -m build --no-isolation --wheel
-RUN pip3 install /dist/gen_autoconf-*-py3-none-any.whl
-RUN rm -rf /gen_autoconf/
-RUN rm -rf dist/ tests/
-RUN rm -f pyproject.toml
-RUN rm -f MANIFEST.in
-RUN rm -f setup.py
+RUN pip3 install ./dist/gen_autoconf-*-py3-none-any.whl
+RUN rm -rf /gen_autoconf*
 RUN rm -f README.md
 RUN rm -f LICENSE
+RUN rm -f MANIFEST.in
+RUN rm -f pyproject.toml
+RUN rm -rf /build/
+RUN rm -rf /dist/
+RUN rm -rf /tests/
 

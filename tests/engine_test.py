@@ -15,7 +15,7 @@ from unittest.mock import Mock, patch
 from ats_utilities.base.setup.factory import BaseBundleFactory
 from ats_utilities.base.setup.options import BaseBundleOptions
 from ats_utilities.context.factory import ContextBundleFactory
-from ats_utilities.exceptions import ATSValueError
+from ats_utilities.exceptions.ats_value_error import ATSValueError
 
 from gen_autoconf.engine import GenAutoconf
 from gen_autoconf.setup.bundle import GenAutoconfBundle
